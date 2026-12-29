@@ -53,8 +53,6 @@ $web_adresa_admin = str_replace('admin', 'registrace', $web_adresa);
 
 $slug = tableToUrl($table, $custom_urls);
 
-//echo "$slug";
-
 $web_adresa_admin .= $slug;
 $web_adresa_admin .= "/";
 

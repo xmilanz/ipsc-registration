@@ -1,28 +1,14 @@
 <?php
 /*
-  MilanZ 
-  pri platbe zovodu na miste lze vlozit do reg emailu text s QR pro volitelnou platbu predem
-*/
-$check = $conn->query("
-    SELECT 1
-    FROM INFORMATION_SCHEMA.COLUMNS
-    WHERE TABLE_SCHEMA = DATABASE()
-    AND TABLE_NAME = '$table_matches'
-    AND COLUMN_NAME = 'Zavod_platba_volitelna'
-");
+   MilanZ
+ */
+$result = $conn->query("ALTER TABLE $table 
+                                   ADD COLUMN `Rocnik` tinyint(4) AFTER `Jmeno`,
+                                   ADD COLUMN `ZodpovednaOsoba` varchar(155) AFTER `Rocnik`,
+                                   ADD COLUMN `Trenink` TINYINT(1) DEFAULT 0 AFTER `ZodpovednaOsoba`,
+                                   ADD COLUMN `Klub` varchar(255) AFTER `Region`;
+                                   ");
 
-if ($check->num_rows == 0) {
-
-    $result = $conn->query("
-        ALTER TABLE `$table_matches`
-        ADD COLUMN tinyint(1) DEFAULT 0
-        AFTER `Zavod_zobrazovat_sponzory`
-    ");
-
-    if (!$result) {
-        die("MySQL error: " . $conn->error);
-    }
-}
 /* aktualizace verze databaze */
 $result = $conn->query("
     UPDATE $table_setting
@@ -31,6 +17,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.5: " . $conn->error);
 }
 ?>

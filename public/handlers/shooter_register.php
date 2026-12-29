@@ -194,6 +194,7 @@ if ($pocet >= $squad_max) {
 
         $line['Staff'] == "RO" ? $Rozhodci = "ANO" : $Rozhodci = "NE";
         $line['Staff'] == "POM" ? $Pomocnik = "ANO" : $Pomocnik = "NE";
+
         $link_cancel = buildCancelLinks($reg_url, $cislo, $klic);
         $link_ical = buildCalendarLinks($reg_url, $match_data);
 
@@ -204,9 +205,9 @@ if ($pocet >= $squad_max) {
         $datumRegistraceZavodnika->setTimestamp($line['DatReg']);
 
         if ($datumRegistraceZavodnika >= $datumPrematch->modify("-$match_data[Zavod_pocet_dni_na_platbu] days")) {
-            $paymentDeadline = $datumZavod->modify("-2 days")->format('j.m.Y');
+            $paymentDeadline = $datumZavod->modify("-2 days")->format('d.m.Y');
         } else {
-            $paymentDeadline = (clone $datumRegistraceZavodnika)->modify("+$match_data[Zavod_pocet_dni_na_platbu] days")->format('j.m.Y');
+            $paymentDeadline = (clone $datumRegistraceZavodnika)->modify("+$match_data[Zavod_pocet_dni_na_platbu] days")->format('d.m.Y');
         }
 
         $tyden = intval(date("W", strtotime($match_data['Zavod_datum'])));
@@ -279,7 +280,7 @@ if ($pocet >= $squad_max) {
 
         // posilame mail zavodnikovi
         $STRELEC = "<strong>IPSC alias: " . htmlspecialchars($line['Alias'], ENT_QUOTES, 'UTF-8') . "</strong>" . "\r\n";
-        $STRELEC .= "Střelec: #" . $line['Cislo'] . " " . htmlspecialchars($line['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($line['Prijmeni'], ENT_QUOTES, 'UTF-8') . "  [$link_cancel] [$link_ical] " . "\r\n";
+        $STRELEC .= "Střelec: #" . $line['Cislo'] . " " . htmlspecialchars($line['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($line['Prijmeni'], ENT_QUOTES, 'UTF-8') . " [$link_cancel] [$link_ical]\r\n";
         $STRELEC .= "Divize: $nazev_divize $faktorLabel" . "\r\n";
         $STRELEC .= "Kategorie: $nazev_kategorie" . "\r\n";
         $STRELEC .= "Squad: $squads" . "\r\n\r\n";

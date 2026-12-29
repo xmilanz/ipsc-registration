@@ -133,7 +133,7 @@
 
 
 <!-- VYRAZENI ZAVODNIKA -->
-<div class="modal fade" id="cancel_shooter" tabindex="-1" role="dialog" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+<div class="modal fade" id="shooter_cancel" tabindex="-1" role="dialog" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <div class="modal-content">
             <!-- ZDE SE VKLADA OBSAH cancel.php-->
@@ -141,7 +141,7 @@
     </div>
 </div>
 <script>
-    $('.modal_cancel_shooter').click(function() {
+    $('.modal_shooter_cancel').click(function() {
         var ID = $(this).attr('data-id');
         var KEY = $(this).attr('data-key');
         $.ajax({

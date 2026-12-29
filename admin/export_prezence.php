@@ -21,20 +21,17 @@ $stmt = $conn->prepare("
         Alias,
         CASE WHEN Prijmeni LIKE '% %' THEN CONCAT(SUBSTRING_INDEX(Prijmeni, ' ', 1), ' ', Jmeno, ' ', SUBSTRING_INDEX(Prijmeni, ' ', -1)) ELSE CONCAT(Prijmeni, ' ', Jmeno) END AS PrijmeniJmeno,
         TRIM(CONCAT(ObcanskyPrukaz,' ',IF(ZbrojniOpravneni = 1, '(zo)', ''))) AS `Občanský průkaz`,
-        CisloZbrane,
-        Squad,
-        Kategorie,
-        CONCAT(Divize,'',IF(Faktor = 'MAJ', '+', '')) AS `Division`
+        CisloZbrane
     FROM $table
     WHERE Vyrazeno IS NULL
-    ORDER BY Squad, PrijmeniJmeno
+    ORDER BY PrijmeniJmeno
 ");
 $stmt->execute();
 $result = $stmt->get_result();
 $data = $result->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
-$result_match = $conn->query("SELECT Zavod FROM $table_matches WHERE Zavod_id='$table' LIMIT 1");
+$result_match = $conn->query("SELECT Zavod,Zavod_datum,Zavod_cas_main FROM $table_matches WHERE Zavod_id='$table' LIMIT 1");
 $match_data = $result_match->fetch_array();
 
 // ================= EXCEL =================
@@ -51,65 +48,49 @@ $sheet->getPageSetup()
     ->setFitToHeight(null);
     
 
-// opakování hlavičky (řádky 1–3)
-$sheet->getPageSetup()->setRowsToRepeatAtTopByStartAndEnd(1, 3);
-
 // okraje
 $sheet->getPageMargins()
-    ->setTop(0.75)
-    ->setBottom(0.75)
+    ->setTop(0.5)
+    ->setBottom(0.5)
     ->setLeft(0.5)
     ->setRight(0.5);
 
-// ================= HLAVIČKA =================
+// opakování hlavičky (řádky 1)
+$sheet->getPageSetup()->setRowsToRepeatAtTopByStartAndEnd(1, 1);
 
-// řádek 1
-$sheet->setCellValue('A1', $match_data['Zavod'] . ' - ' . date('d.m.Y') . ' - Podpisový arch účastníků');
-$sheet->mergeCells('A1:H1');
-$sheet->getStyle('A1')->getFont()->setBold(true)->setSize(20);
-$sheet->getRowDimension(1)->setRowHeight(30);
-$sheet->getStyle('A1')->getAlignment()
-    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-    ->setVertical(Alignment::VERTICAL_TOP);
-
-// řádek 2
-$sheet->setCellValue('A2', 'Svým podpisem stvrzuji, že jsem se seznámil(a) s Provozním řádem střelnice');
-$sheet->mergeCells('A2:H2');
-$sheet->getStyle('A2')->getFont()->setItalic(true)->setSize(14);
-$sheet->getRowDimension(2)->setRowHeight(30);
-$sheet->getStyle('A2')->getAlignment()
-    ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-    ->setVertical(Alignment::VERTICAL_TOP);
-
-// řádek 3 – hlavička tabulky
+// řádek 1 – hlavička tabulky
 $sheet->fromArray(
-    ['#', 'Alias', 'Příjmení, Jméno', 'OP / EZP', 'Číslo zbraně', 'Squad', 'Kategorie', 'Divize', 'Podpis'],
+    ['Datum', 'Čas', 'Příjmení Jméno', '', 'Druh / ráže', 'Výrobní číslo', 'Podpis střelce', 'Podpis správce'],
     null,
-    'A3'
+    'A1'
 );
+
+// ruční zalomení
+$sheet->setCellValue('D1', "Doklad totožnosti\n(OP, ŘP, EZP, pas)");
+$sheet->getStyle('D1')->getAlignment()->setWrapText(true);
+
+// auto-height
+$sheet->getRowDimension(1)->setRowHeight(-1);
 
 // ================= DATA =================
 
-$row = 4;
-//$counter = 1;
+$row = 2;
 foreach ($data as $line) {
     $sheet->fromArray(
         [
-            $line['Cislo'],
-            $line['Alias'],
+            $match_data['Zavod_datum'],
+            $match_data['Zavod_cas_main'],
             $line['PrijmeniJmeno'],
             $line['Občanský průkaz'],
+            '',
             $line['CisloZbrane'],
-            $line['Squad'],
-            $line['Kategorie'],
-            $line['Division'],
-            $line['Poznamka']
+            '',
+            ''
         ],
         null,
         "A$row"
     );
     $row++;
-    //$counter++;
 }
 
 $highestRow = $sheet->getHighestRow();
@@ -117,18 +98,19 @@ $highestRow = $sheet->getHighestRow();
 // ================= STYLY =================
 
 $headerStyle = [
-    'font' => ['bold' => true, 'size' => 14],
+    'font' => ['bold' => true, 'size' => 12],
     'alignment' => [
         'horizontal' => Alignment::HORIZONTAL_CENTER,
-        'vertical'   => Alignment::VERTICAL_CENTER
+        'vertical'   => Alignment::VERTICAL_TOP,
+        'wrapText'   => true
     ],
     'borders' => [
         'allBorders' => ['borderStyle' => Border::BORDER_THIN]
     ],
-    'fill' => [
-        'fillType' => Fill::FILL_SOLID,
-        'startColor' => ['rgb' => 'DDDDDD']
-    ],
+//    'fill' => [
+//        'fillType' => Fill::FILL_SOLID,
+//        'startColor' => ['rgb' => 'DDDDDD']
+//    ],
 ];
 
 $bodyStyle = [
@@ -140,33 +122,37 @@ $bodyStyle = [
 ];
 
 // hlavička tabulky
-$sheet->getStyle("A3:I3")->applyFromArray($headerStyle);
-$sheet->getRowDimension(3)->setRowHeight(30);
+$sheet->getStyle("A1:H1")->applyFromArray($headerStyle);
+$sheet->getRowDimension(1)->setRowHeight(-1);
 
 // tělo tabulky
-$sheet->getStyle("A4:I$highestRow")->applyFromArray($bodyStyle);
+$sheet->getStyle("A1:H$highestRow")->applyFromArray($bodyStyle);
+
+// malé písmo datumu a času
+$sheet->getStyle("A2:B$highestRow")->getFont()->setSize(11);
+$sheet->getStyle("D1")->getFont()->setSize(11);
+
 // tučné jméno
-$sheet->getStyle("B4:B$highestRow")->getFont()->setBold(true)->setSize(14);
+//$sheet->getStyle("C2:C$highestRow")->getFont()->setBold(true)->setSize(14);
 
 // centrování
-$sheet->getStyle("D4:I$highestRow")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+$sheet->getStyle("D2:H$highestRow")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
 // výšky řádků
-for ($i = 4; $i <= $highestRow; $i++) {
+for ($i = 2; $i <= $highestRow; $i++) {
     $sheet->getRowDimension($i)->setRowHeight(27);
 }
 
 // ================= ŠÍŘKY SLOUPCŮ =================
 
-$sheet->getColumnDimension('A')->setWidth(5);   // číslo
-$sheet->getColumnDimension('B')->setWidth(20);  // alias
-$sheet->getColumnDimension('C')->setWidth(25);  // příjmení, jméno
-$sheet->getColumnDimension('D')->setWidth(20);  // OP
-$sheet->getColumnDimension('E')->setWidth(17);  // číslo zbraně
-$sheet->getColumnDimension('F')->setWidth(12);  // squad
-$sheet->getColumnDimension('G')->setWidth(15);  // kategorie
-$sheet->getColumnDimension('H')->setWidth(12);  // divize
-$sheet->getColumnDimension('I')->setWidth(35);  // podpis
+$sheet->getColumnDimension('A')->setWidth(12);   // datum
+$sheet->getColumnDimension('B')->setWidth(12);  // čas
+$sheet->getColumnDimension('C')->setWidth(20);  // příjmení, jméno
+$sheet->getColumnDimension('D')->setWidth(20);  // doklad totožnosti
+$sheet->getColumnDimension('E')->setWidth(15);  // druh / ráže zbraně
+$sheet->getColumnDimension('F')->setWidth(15);  // výrobní číslo
+$sheet->getColumnDimension('G')->setWidth(20);  // podpis střelce
+$sheet->getColumnDimension('H')->setWidth(20);  // podpis správce
 
 
 // ================= VÝSTUP =================

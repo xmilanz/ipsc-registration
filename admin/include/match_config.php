@@ -164,15 +164,6 @@ $admin_feature = ($_SESSION['role'] === 'admin') ? '' : 'd-none';
                                                 <div class="col-md-3">
                                                     <?php
                                                     echo renderSwitch(
-                                                        'Web_zobrazovat_vysledky',
-                                                        "Výsledky",
-                                                        (bool)$match_data['Web_zobrazovat_vysledky']
-                                                    );
-                                                    ?>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <?php
-                                                    echo renderSwitch(
                                                         'Zavod_zobrazovat_sponzory',
                                                         "Sponzory",
                                                         (bool)$match_data['Zavod_zobrazovat_sponzory']
@@ -568,13 +559,13 @@ $admin_feature = ($_SESSION['role'] === 'admin') ? '' : 'd-none';
                                             </div>
                                             <div class="col-md-5">
                                                 <label for="Zavod_email_poradatel" class="form-label small">
-                                                    E-mail
+                                                    E-mail<hh class="text-danger">&nbsp;*</hh>
                                                 </label>
                                                 <input class="form-control form-control-sm" type="text"
                                                     name="Zavod_email_poradatel"
                                                     id="Zavod_email_poradatel"
                                                     onkeypress="return avoidspace(event)"
-                                                    value="<?= htmlspecialchars($match_data['Zavod_email_poradatel'], ENT_QUOTES, 'UTF-8') ?>">
+                                                    value="<?= htmlspecialchars($match_data['Zavod_email_poradatel'], ENT_QUOTES, 'UTF-8') ?>" required>
                                             </div>
                                             <div class="col-md-4">
                                                 <label for="Zavod_telefon_poradatel" class="form-label small">

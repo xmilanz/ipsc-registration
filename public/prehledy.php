@@ -1,67 +1,46 @@
 <?php
 include "./header.php";
-$stmt = $conn->prepare("
-		SELECT Prijmeni,Jmeno,Alias,Divize,Faktor,Kategorie,Squad FROM $table 
-        where Squad>=100 ORDER BY Prijmeni
-	");
-$stmt->execute();
-$result = $stmt->get_result();
-$stmt->close();
 
-// celkovy pocet závodníků (zaplaceno, VIP, rozhodčí a pomocníci)
+$paidOnly = $match_data['Payment_before'] == 1;
+
+// pocty závodníků
 echo "<h3 class='pl-3 pt-3'>Obsazenost divizí a kategorií</h3>";
-if ($match_data['Payment_before'] == 0) {
+if ($paidOnly) {
     $stmt = $conn->prepare("
-		SELECT count(Alias) as comp FROM $table
-		where Squad >= 100
-	");
+    SELECT
+        SUM(Squad >= 100) AS comp,
+        SUM(Squad >= 100 AND Staff IN ('RO','POM','VIP')) AS notpay,
+        SUM(Squad >= 100 AND Zaplaceno = 1) AS paid,
+        SUM(Squad >= 100 AND Zaplaceno IS NULL) AS unpaid,
+        SUM(Squad >= 100 AND Staff = 'POM') AS helpers,
+        SUM(Squad >= 100 AND Staff = 'RO') AS referees
+    FROM $table
+    ");
     $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
 } else {
     $stmt = $conn->prepare("
-        SELECT count(Alias) as comp FROM $table    
-        where Squad >= 100 and Zaplaceno = 1   
+		SELECT 
+        SUM(Squad >= 100) AS comp,
+        SUM(Squad >= 100 AND Staff = 'POM') AS helpers,
+        SUM(Squad >= 100 AND Staff = 'RO') AS referees
+        FROM $table
         ");
     $stmt->execute();
     $result = $stmt->get_result();
     $stmt->close();
 }
-$zavodniciCelkem = $result->fetch_object()->comp;
+    $row = $result->fetch_assoc();
 
-// pocet neplaticich zavodniku (VIP, rozhodci a pomocnici)
-$stmt = $conn->prepare("
-    SELECT count(Alias) as notpay FROM $table    
-    where Squad >= 100 and (Staff  = 'RO' or Staff = 'POM' or Staff = 'VIP')
-");
-$stmt->execute();
-$result = $stmt->get_result();
-$stmt->close();
-$zavodniciNeplati = $result->fetch_object()->notpay;
-
-// pocet zavodniku, kteri zaplatili
-$stmt = $conn->prepare("
-    SELECT count(Alias) as paid FROM $table    
-    where Squad >= 100 and Zaplaceno = 1
-");
-$stmt->execute();
-$result = $stmt->get_result();
-$stmt->close();
-$zavodniciZaplaceno = $result->fetch_object()->paid;
-
-// pocet zavodniku, kteri dosud nezaplatili 
-$stmt = $conn->prepare("
-    SELECT count(Alias) as unpaid FROM $table    
-    where Squad >= 100 and Zaplaceno IS NULL
-");
-$stmt->execute();
-$result = $stmt->get_result();
-$stmt->close();
-$zavodniciNezaplaceno = $result->fetch_object()->unpaid;
+    $zavodniciCelkem      = (int)$row['comp'];
+    $zavodniciNeplati     = (int)$row['notpay'];
+    $zavodniciPomocnici   = (int)$row['helpers'];
+    $zavodniciRozhodci    = (int)$row['referees'];
+    $zavodniciZaplaceno   = (int)$row['paid'];
+    $zavodniciNezaplaceno = (int)$row['unpaid'];
 
 // tabulky
-
-$paidOnly = $match_data['Payment_before'] == 1;
 
 $sqlDiv = "
     SELECT Divize, COUNT(Alias) AS Count
@@ -79,14 +58,13 @@ $stmt = $conn->prepare($sqlDiv);
 $stmt->execute();
 $result = $stmt->get_result();
 $stmt->close();
-
 ?>
 
 <div class="row pl-3 pt-3">
     <div class="col-md-4">
         <table id="zavodnici" class="table table-bordered bg-white">
             <?php
-            echo "<thead><tr><th colspan='2'>Počet závodníků: <small>$zavodniciCelkem ($zavodniciNeplati rozhodčích a pomocníků)</small></th></tr></thead>";
+            echo "<thead><tr><th colspan='2'>Počet závodníků: <small>$zavodniciCelkem (rozhodčí: $zavodniciRozhodci, pomocníci: $zavodniciPomocnici)</small></th></tr></thead>";
             echo "<tbody>";
 
             while ($line = $result->fetch_assoc()) {
@@ -129,15 +107,17 @@ $stmt->close();
 
     // tabulka s pocty zavodniku v jednotlivych divizich
 
-    if ($match_data['Payment_before'] == 1) {
+    if ($paidOnly) {
         $stmt = $conn->prepare("
-        SELECT Divize,count(Alias) as Count FROM $table
+        SELECT Divize,count(Alias) as Count 
+        FROM $table
         where Squad >= 100 and Zaplaceno=1 GROUP BY Divize HAVING count(Alias)>=1 ORDER BY Divize
         
     ");
     } else {
         $stmt = $conn->prepare("
-        SELECT Divize,count(Alias) as Count FROM $table
+        SELECT Divize,count(Alias) as Count 
+        FROM $table
         where Squad >= 100 GROUP BY Divize HAVING count(Alias)>=1 ORDER BY Divize
     ");
     }
@@ -151,7 +131,6 @@ $stmt->close();
                 <tr>
                     <th>Divize</th>
                     <th>Počet závodníků</th>
-
                 </tr>
             </thead>
             <?php
@@ -165,14 +144,16 @@ $stmt->close();
     </div>
     <?php
     // tabulka s pocty zavodniku v jednotlivych kategoriích
-    if ($match_data['Payment_before'] == 1) {
+    if ($paidOnly) {
         $stmt = $conn->prepare("
-        SELECT Kategorie,count(Alias) as Count FROM $table    
+        SELECT Kategorie,count(Alias) as Count 
+        FROM $table    
         where Squad >= 100 and Zaplaceno=1 GROUP BY Kategorie HAVING count(Alias)>=1 ORDER BY Kategorie
     ");
     } else {
         $stmt = $conn->prepare("
-        SELECT Kategorie,count(Alias) as Count FROM $table    
+        SELECT Kategorie,count(Alias) as Count 
+        FROM $table    
         where Squad >= 100 GROUP BY Kategorie HAVING count(Alias)>=1 ORDER BY Kategorie
     ");
     }
@@ -201,6 +182,7 @@ $stmt->close();
     <div class="my-3">
         <h3>Přehled placení</h3>
         <ul>
+            <li>neplatí: <?= $zavodniciNeplati ?></li>
             <li>zaplaceno: <?= $zavodniciZaplaceno ?></li>
             <li>nezaplaceno: <?= $zavodniciNezaplaceno ?></li>
         </ul>

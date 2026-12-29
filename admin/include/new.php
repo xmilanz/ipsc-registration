@@ -13,7 +13,7 @@
                     <div class="row m-1">
                         <fieldset class="border p-2 rounded">
                             <legend class="float-none w-auto px-2 h6">Osobní informace</legend>
-                            <div class="row p-1">
+                            <div class="row mx-1">
                                 <div class="col-md-4">
                                     <label for="Alias" class="form-label mt-2">IPSC alias
                                         <a
@@ -55,7 +55,8 @@
                                         <input type="checkbox" class="form-check-input" id="ZbrojniOpravneni" name="ZbrojniOpravneni"> Zbrojní oprávnění
                                     </label>
                                 </div>
-
+                            </div>
+                            <div class="row mx-1">
                                 <div class="col-md-3">
                                     <label for="Jmeno" class="form-label mt-2">Jméno</label>
                                     <input class="form-control" type="text" name="Jmeno" id="Jmeno" placeholder="Jan"
@@ -79,7 +80,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="row p-1">
+                            <div class="row m-1 pb-2">
                                 <div class="col-md-8">
                                     <label for="Mail" class="form-label mt-3">Email</label>
                                     <input class="form-control" type="email" id="Mail" name="Mail"
@@ -108,7 +109,7 @@
                     <div class="row m-1">
                         <fieldset class="border p-2 rounded">
                             <legend class="float-none w-auto px-2 h6">Závod</legend>
-                            <div class="row mx-1">
+                            <div class="row m-1">
                                 <div class="col-md-4">
                                     <label for="Squad" class="form-label">Squad</label>
                                     <select class="form-select" name=Squad required>
@@ -176,7 +177,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="row mx-1 pb-3">
+                            <div class="row m-1">
                                 <div class="col-md-6">
                                     <label for="Kategorie" class="form-label mt-2">Kategorie</label>
                                     <select class="form-select" name=Kategorie required>
@@ -201,36 +202,40 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="row m-1 pb-2">
+                                <div class="col-md-6 <?= hidden($match_data['Zavod_cislo_zbrane'] == 0); ?>">
+                                    <label class="form-label mt-3">Číslo zbraně</label>
+                                    <input class="form-control" type="text" name="CZ" placeholder=""
+                                        onfocus="this.placeholder = ''" onblur="this.placeholder = ''">
+                                </div>
+                            </div>
                         </fieldset>
                     </div>
-
                     <div class="row m-1">
                         <fieldset class="border p-4 my-3 rounded">
                             <legend class="float-none w-auto px-2 h6">Ostatní</legend>
                             <div class="row">
-                                <div class="row ">
-                                    <div class="col-md-12 my-2">Statut závodníka</div>
-                                    <div class="col-md-6">
-                                        <select class="form-select" name=Staff>
-                                            <option value="PAY">Platící závodník</option>
-                                            <option value="VIP">VIP</option>
-                                            <option value="RO">rozhodčí</option>
-                                            <option value="POM">pomocník</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6 mt-6 <?= hidden($match_data['Payment_before'] == 0); ?>">
-                                        <label class="form-check-label" for="ZaplatiNaMiste">
-                                            <input class="form-check-input" type="checkbox" id="ZaplatiNaMiste" name="ZaplatiNaMiste">
-                                            Zaplatí na místě
-                                        </label>
-                                    </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Statut závodníka</label>
+                                    <select class="form-select" name=Staff>
+                                        <option value="PAY">Platící závodník</option>
+                                        <option value="VIP">VIP</option>
+                                        <option value="RO">rozhodčí</option>
+                                        <option value="POM">pomocník</option>
+                                    </select>
                                 </div>
-                                <div class="col-md-12">
-                                    <label for="Poznamka" class="form-label mt-3">Poznámka</label>
-                                    <textarea class="form-control" type="text" name="Poznamka" id="Poznamka"
-                                        placeholder="Poznámka" onfocus="this.placeholder = ''"
-                                        onblur="this.placeholder = 'Poznámka'" value=""></textarea>
+                                <div class="col-md-6 mt-4 <?= hidden($match_data['Payment_before'] == 0); ?>">
+                                    <label class="form-check-label" for="ZaplatiNaMiste">
+                                        <input class="form-check-input" type="checkbox" id="ZaplatiNaMiste" name="ZaplatiNaMiste">
+                                        Zaplatí na místě
+                                    </label>
                                 </div>
+                            </div>
+                            <div class="col-md-12">
+                                <label for="Poznamka" class="form-label mt-3">Poznámka</label>
+                                <textarea class="form-control" type="text" name="Poznamka" id="Poznamka"
+                                    placeholder="Poznámka" onfocus="this.placeholder = ''"
+                                    onblur="this.placeholder = 'Poznámka'" value=""></textarea>
                             </div>
                         </fieldset>
                     </div>

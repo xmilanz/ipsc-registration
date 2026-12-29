@@ -4,7 +4,7 @@ declare(strict_types=1);
 $paymentBeforeClass = ($match_data['Payment_before'] == 1) ? '' : 'd-none';
 
 /**
- * Vykreslí sekci se seznamem závodníků (tabulka + vyúčtování + legenda).
+ * Vykreslí sekci se seznamem závodníků (tabulka + vyúčtování).
  * Používá se jak při prvním načtení stránky, tak i při AJAX refreshi bez F5.
  */
 function renderCompetitorsSection(
@@ -71,6 +71,7 @@ function renderCompetitorsSection(
             continue;
         }
         if ($col->name === 'VS') {
+            $fields[] = 'VS';
             $fields[] = 'Statut';
             if ($match_data['Payment_before']) {
                 $fields[] = 'Stav';
@@ -236,9 +237,9 @@ function renderCompetitorsSection(
                                     <?php endif; ?>
                                     <?php if ($line['Squad'] != "-9"): ?> <!-- není už vyřazen -->
                                         <li>
-                                            <button class="dropdown-item modal_cancel_shooter"
+                                            <button class="dropdown-item modal_shooter_cancel"
                                                 data-id="<?= $line['Cislo'] ?>" data-key="<?= $line['klic'] ?>"
-                                                href="#cancel_shooter" data-bs-toggle="modal"
+                                                href="#shooter_cancel" data-bs-toggle="modal"
                                                 data-bs-backdrop="static" data-bs-keyboard="false">
                                                 <i class="fas fa-minus-circle text-danger me-2"></i>
                                                 Vyřadit závodníka
@@ -276,7 +277,7 @@ function renderCompetitorsSection(
     echo '</tbody></table>';
     ?>
 
-    <div class="ms-3 mb-3 <?= htmlspecialchars($paymentBeforeClass, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <div class="ms-3 mb-4 <?= hidden($match_data['Payment_before'] == 0); ?>">
         <h5>Vyúčtování</h5>
         <?php foreach ($sumaZaplaceno as $mena => $castka) {
             echo "&nbsp;- zaplaceno: " . htmlspecialchars((string)$castka, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . " " . htmlspecialchars((string)($match_data['Banka_ucet_MENA'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "<br>";
@@ -340,7 +341,7 @@ include __DIR__ . '/header.php';
             <?= renderCompetitorsSection($conn, (string)$table, (array)$match_data, (string)$dnes, (string)$paymentBeforeClass) ?>
         </div>
     </div>
-    <div class="footer">KPS Eggenberg &copy; Milan Žídek <?= date("Y") ?><span style="float:right">IPSC match registration system 3.8</span></div>
+    <div class="footer">KPS Eggenberg &copy; Milan Žídek <?= date("Y") ?><span style="float:right">IPSC match registration system 3.8.3</span></div>
 </div>
 <?php
 include_once("./include/match_config.php");
@@ -403,7 +404,7 @@ include_once("./include/truncate_table.php");
             });
         });
 
-        $root.find('.modal_cancel_shooter').off('click').on('click', function() {
+        $root.find('.modal_shooter_cancel').off('click').on('click', function() {
             var ID = $(this).attr('data-id');
             var KEY = $(this).attr('data-key');
             $.ajax({
@@ -519,8 +520,6 @@ include_once("./include/truncate_table.php");
         $('#refresh-competitors').on('click', refreshCompetitors);
     });
 </script>
-
-
 
 </BODY>
 

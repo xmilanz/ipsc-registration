@@ -1,13 +1,43 @@
 <?php
 /*
-   MilanZ
- */
-$result = $conn->query("ALTER TABLE $table 
-                                   ADD COLUMN `Rocnik` tinyint(4) DEFAULT NULL AFTER `Jmeno`,
-                                   ADD COLUMN `ZodpovednaOsoba` varchar(155) DEFAULT NULL AFTER `Rocnik`,
-                                   ADD COLUMN `Trenink` tinyint(1) DEFAULT 0 AFTER `ZodpovednaOsoba`,
-                                   ADD COLUMN `Klub` varchar(255) DEFAULT NULL AFTER `Region`;
-                                   ");
+  MilanZ 
+  v registraci je v menu možné skrýt přehledy a závodníky
+*/
+$check = $conn->query("
+    SELECT 1
+    FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = '$table_matches'
+    AND COLUMN_NAME = 'Web_zobrazovat_prehledy'
+");
+if ($check->num_rows == 0) {
+    $result = $conn->query("
+        ALTER TABLE `$table_matches`
+        ADD COLUMN `Web_zobrazovat_prehledy` TINYINT(1) DEFAULT 1
+        AFTER `Web_zobrazovat_aliasy`
+    ");
+    if (!$result) {
+        die(" 2.6: " . $conn->error);
+    }
+}
+
+$check = $conn->query("
+    SELECT 1
+    FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = '$table_matches'
+    AND COLUMN_NAME = 'Web_zobrazovat_zavodniky'
+");
+if ($check->num_rows == 0) {
+    $result = $conn->query("
+        ALTER TABLE `$table_matches`
+        ADD COLUMN `Web_zobrazovat_zavodniky` TINYINT(1) DEFAULT 1
+        AFTER `Web_zobrazovat_prehledy`
+    ");
+    if (!$result) {
+        die(" 2.6: " . $conn->error);
+    }
+}
 
 /* aktualizace verze databaze */
 $result = $conn->query("
@@ -17,6 +47,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.6: " . $conn->error);
 }
 ?>

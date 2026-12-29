@@ -6,8 +6,8 @@ require_once './handlers/_common.php';
 $action = $_POST['action'] ?? '';
 
 $handlers = [
-    'register_shooter'   => './handlers/register_shooter.php',
-    'cancel_shooter'  => './handlers/cancel_shooter.php',
+    'shooter_register'   => './handlers/shooter_register.php',
+    'shooter_cancel'  => './handlers/shooter_cancel.php',
     'change_password' => './handlers/change_password.php',
 ];
 

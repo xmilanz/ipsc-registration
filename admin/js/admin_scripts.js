@@ -87,7 +87,7 @@ $(document).ready(function () {
         $("#manage_categories").modal("show");
     }
 
-    $("#manage_categorys").on("hidden.bs.modal", function (e) {
+    $("#manage_categories").on("hidden.bs.modal", function (e) {
         if (shouldReopenModal()) {
             $("#manage_categories").modal("show");
         }

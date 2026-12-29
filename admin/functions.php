@@ -46,6 +46,13 @@ function email($from_text, $from, $to, $subject = '', $message = '', $headers = 
     //$mail->AltBody = $message;
     //Attach an image file
     //$mail->addAttachment('images/phpmailer_mini.png');
+
+    //DKIM
+    $mail->DKIM_domain = 'domena.cz';
+    $mail->DKIM_private = 'path-to-private-key/domena.default';
+    $mail->DKIM_selector = 'default';
+    $mail->DKIM_identity = $mail->From;
+
     //send the message, check for errors
     if (!$mail->send()) {
         echo "Mailer Error: " . $mail->ErrorInfo . "<hr/>";
@@ -420,7 +427,7 @@ function buildCalendarLinks(string $web_adresa_admin, array $match_data): string
 // helper pro odkaz "přidat do kalendáře" v registračním e-mailu
 function buildCancelLinks(string $web_adresa_admin, string $cislo, string $klic): string
 {
-    $url = htmlspecialchars($web_adresa_admin, ENT_QUOTES, 'UTF-8') . '/zrus_ucast.php?id=' . rawurlencode($cislo) . '&klic=' . rawurlencode($klic) . '';
+    $url = htmlspecialchars($web_adresa_admin, ENT_QUOTES, 'UTF-8') . '/shooter_cancel.php?id=' . rawurlencode($cislo) . '&klic=' . rawurlencode($klic) . '';
     return "<a href='$url'>zrušit účast</a>";
 }
 

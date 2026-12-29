@@ -3,8 +3,8 @@
 
     function getVisibleColumns(paymentBefore, registraceSmeny) {
         var columnConfig = {
-            "1_0": [0,1,2,3,6,7,8,9,17,18,19,20], // předem
-            "0_0": [0,1,2,3 ,6,7,8,9,13,18,19]        // na místě
+            "1_0": [0,1,2,6,7,8,9,15,18,19,20,21], // předem
+            "0_0": [0,1,2,6,7,8,9,13,15,19,20]        // na místě
         };
 
         return columnConfig[(paymentBefore ? 1 : 0) + "_" + (registraceSmeny ? 1 : 0)];

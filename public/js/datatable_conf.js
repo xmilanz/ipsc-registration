@@ -24,7 +24,7 @@ layout: {
 	                    columns: ':visible'
 	                },
 				autoPrint: false,
-				messageBottom: 'Vytisknuto z registrace závodu SSAŠ střelnice Prachatice',
+				messageBottom: 'Vytisknuto z registrace závodu KPS Eggenberg',
 				customize: function ( win ) {
 					$(win.document.body)
 						.css( 'font-size', '10pt' )

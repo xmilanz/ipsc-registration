@@ -48,6 +48,13 @@ function email($from_text, $from, $to, $subject = '', $message = '', $headers = 
     //$mail->AltBody = $message;
     //Attach an image file
     //$mail->addAttachment('images/phpmailer_mini.png');
+
+    //DKIM
+    $mail->DKIM_domain = 'domena.cz';
+    $mail->DKIM_private = 'path-to-private-key/domena.default';
+    $mail->DKIM_selector = 'default';
+    $mail->DKIM_identity = $mail->From;
+
     //send the message, check for errors
     if (!$mail->send()) {
         echo "Mailer Error: " . $mail->ErrorInfo . "<hr/>";
@@ -268,7 +275,7 @@ function buildCalendarLinks(string $reg_url, array $match_data): string
 // helper pro odkaz "přidat do kalendáře" v registračním e-mailu
 function buildCancelLinks(string $reg_url, string $cislo, string $klic): string
 {
-    $url = htmlspecialchars($reg_url, ENT_QUOTES, 'UTF-8') . '/zrus_ucast.php?id=' . rawurlencode($cislo) . '&klic=' . rawurlencode($klic) . '';
+    $url = htmlspecialchars($reg_url, ENT_QUOTES, 'UTF-8') . '/shooter_cancel.php?id=' . rawurlencode($cislo) . '&klic=' . rawurlencode($klic) . '';
     return "<a href='$url'>zrušit účast</a>";
 }
 
@@ -299,7 +306,7 @@ function require_admin(): void
             $_SERVER['REMOTE_ADDR'] ?? 'unknown',
             $_SERVER['HTTP_USER_AGENT'] ?? 'unknown'
         );
-        error_log($logLine, 3, __DIR__ . '/../devadmin/log/session_fail.log');
+        error_log($logLine, 3, __DIR__ . '/../../admin/log/session_fail.log');
     };
 
     if (empty($_SESSION['admin_id']) || empty($_SESSION['loggedin'])) {
@@ -384,5 +391,5 @@ function saveLogin(string $reason, string $usernameInput)
     );
     //$timestamp = date('Y-m-d H:i:s'); 
     //$logLine = "[$timestamp] $reason - $usernameInput - $_SERVER['REMOTE_ADDR']\n";
-    error_log($logLine, 3, __DIR__ . '/../admin/log/admin_login.log');
+    error_log($logLine, 3, __DIR__ . '/../../admin/log/admin_login.log');
 };

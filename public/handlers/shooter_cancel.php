@@ -101,7 +101,7 @@ if (!$line) {
         );
     }
 
-    // pokud existje ve squadu Cekatel zavodnik, priradit jej na uvolnene misto
+    // pokud existuje ve squadu Cekatel zavodnik, priradit jej na uvolnene misto
     $stmt = $conn->prepare("
         SELECT * FROM $table WHERE Squad = '-2' ORDER BY DatReg ASC LIMIT 1
        ");
@@ -153,9 +153,8 @@ if (!$line) {
     $mena = $match_data['Banka_ucet_MENA'];
     $varsymbol = $cekatel['VarSym'];
 
-    $link_cancel = buildCancelLinks($reg_url, $cislo, $klic);
+    $link_cancel = buildCancelLinks($reg_url, $cekatel['Cislo'], $cekatel['klic']);
     $link_ical = buildCalendarLinks($reg_url, $match_data);
-
 
     // priprava podkladu pro email zavodnikovi
     // nice názvy pro mail
@@ -169,7 +168,7 @@ if (!$line) {
     $nazev_kategorie = getValueFromTable($conn, $table_categories, "Name", $cekatel['Kategorie'], "Value");
 
     $STRELEC = "<strong>IPSC alias: " . htmlspecialchars($cekatel['Alias'], ENT_QUOTES, 'UTF-8') . "</strong>" . "\r\n";
-    $STRELEC .= "Střelec: #" . $cekatel['Cislo'] . " " . htmlspecialchars($cekatel['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($cekatel['Prijmeni'], ENT_QUOTES, 'UTF-8') . "  [$link_cancel] [$link_ical] " . "\r\n";
+    $STRELEC .= "Střelec: #" . $cekatel['Cislo'] . " " . htmlspecialchars($cekatel['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($cekatel['Prijmeni'], ENT_QUOTES, 'UTF-8') . " [$link_cancel] [$link_ical]\r\n";
     $STRELEC .= "Divize: $nazev_divize $faktorLabel" . "\r\n";
     $STRELEC .= "Kategorie: $nazev_kategorie" . "\r\n";
     $STRELEC .= "Squad: $oldSquad" . "\r\n\r\n";
@@ -194,11 +193,9 @@ if (!$line) {
 
     // podmínky pro volbu textu v závislosti na statutu závodníka
     if ($match_data['Payment_before'] == 1) {
-        $message = $email_registrace_cekatel_presun_bez_platby_predem;
-    } elseif ($naMiste == 1) {
-        $message = $email_registrace_cekatel_presun_platba_na_miste;
-    } else {
         $message = $email_registrace_cekatel_presun_platba;
+    } else {
+        $message = $email_registrace_cekatel_presun_bez_platby_predem;
     }
 
     $message = str_replace("##STRELEC##", $STRELEC, $message);

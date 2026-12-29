@@ -50,7 +50,7 @@ else {
         "Závodník #" . $line['Cislo'] . " " . htmlspecialchars($line['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($line['Prijmeni'], ENT_QUOTES, 'UTF-8') . " (" . htmlspecialchars($line['Alias'], ENT_QUOTES, 'UTF-8') . ") bude vyřazen.",
         "Pokud jste provedli platbu registračního poplatku,<br>můžete místo vyřazení přenést startovné na jiného závodníka.",
         "./save.php",
-        "cancel_shooter",
+        "shooter_cancel",
         "Vyřadit závodníka",
         "$poradatel"
     );

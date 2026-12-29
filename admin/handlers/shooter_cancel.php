@@ -38,6 +38,7 @@ if ($affected == 0) {
     );
     exit;
 } else {
+    logAction("shooter cancel");
     header("refresh:0;url=index.php");
 
     // příprava mailu zavodnikovi
@@ -76,7 +77,6 @@ if ($affected == 0) {
             "Zpět do administrace"
         );
     } else {
-        logAction("shooter cancel");
         $_SESSION['toast'] = [
             'type' => 'danger',
             'message' => 'Závodník byl vyřazen a e-mail s informací odeslán.',

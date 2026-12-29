@@ -81,7 +81,6 @@
                    continue;
                }
    
-   //			if (!preg_match('/^stage([1-9]|1[0-9]|20)$/', $fileName)) {
    			if (!preg_match('/^stage([1-9]|[1-9][0-9])\.png$/', $fileName)) {
    				$statusMessages[] = "<span class='text-danger'>Soubor \"$fileName\" nemá správný název. Použijte názvy stage1.png, stage2.png,...</span>";
    				continue;
@@ -91,7 +90,7 @@
                    $statusMessages[] = "<span class='text-success'>Soubor \"$fileName\" byl úspěšně nahrán.</span>";
    
                } else {
-                   $statusMessages[] = "<span class='text-danger'>Při nahrávání souboru \"$fileName\" došlo k chybě. Zkontrolujte, zda vyhovuje požadavkům nebo kontaktujte <a href='mailto:$vyvojar?subject=IPSC registrace - chyba uploadu'>správce aplikace</a>.</span>";
+                   $statusMessages[] = "<span class='text-danger'>Při nahrávání souboru \"$fileName\" došlo k chybě. Zkontrolujte, zda vyhovuje požadavkům nebo kontaktujte <a href='mailto:$vyvojar?subject=IPSC registrace - chyba uploadu'>vývojáře aplikace</a>.</span>";
                }
            }
        } else {

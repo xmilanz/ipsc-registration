@@ -7,9 +7,9 @@
                 data-bs-autohide="true"
                 data-bs-delay="<?= (int)$toast['duration'] ?>">
                 <div class="d-flex">
-                    <div class="toast-body fs-6 mt-1 mb-1 text-center">
+                    <div class="toast-body fs-6 m-2 text-center">
                         <?= htmlspecialchars($toast['message']) ?>
-                        <div class="progress mt-3 ms-2" style="height: 2px;">
+                        <div class="d-none progress mt-3 ms-2" style="height: 2px;">
                             <div class="progress-bar bg-<?= htmlspecialchars($toast['type']) ?>" role="progressbar" style="width: 100%;" id="toastProgress"></div>
                         </div>
                     </div>

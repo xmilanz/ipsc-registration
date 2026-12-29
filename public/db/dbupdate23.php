@@ -16,7 +16,7 @@ if ($check->num_rows == 0) {
 
     $result = $conn->query("
         ALTER TABLE `$table`
-        ADD COLUMN `ZbrojniOpravneni` TINYINT(1) DEFAULT NULL
+        ADD COLUMN `ZbrojniOpravneni` TINYINT(1) DEFAULT 0
         AFTER `ObcanskyPrukaz`
     ");
 
@@ -32,6 +32,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.3: " . $conn->error);
 }
 ?>

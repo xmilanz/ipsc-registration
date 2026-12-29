@@ -31,6 +31,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.1: " . $conn->error);
 }
 ?>

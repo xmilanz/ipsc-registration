@@ -83,9 +83,8 @@ $FeeStmt->close();
                     }
                     ?>
                 </dd>
-                <dt class="d-none col-12 text-center py-3">
+                <dt class="<?= hidden(empty($match_data['Zavod_propozice'])) ?> col-12 text-center py-3">
                     <form method="get" action="<?= !empty($match_data['Zavod_propozice']) ? htmlspecialchars($match_data['Zavod_propozice'], ENT_QUOTES, 'UTF-8') : '' ?>">
-                        <?= empty($match_data['Zavod_propozice']) ? '<mark class="text-danger small">nenastaveno v administraci</mark>' : '' ?>
                         <button class="btn btn-outline-dark btn-sm" type="submit"><?= $download; ?>&nbsp;&nbsp;STÁHNOUT PROPOZICE
                         </button>
                     </form>

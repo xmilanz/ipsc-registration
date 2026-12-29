@@ -1,22 +1,22 @@
 <?php
 /*
-  MilanZ
-  v registraci je v menu možné skrýt výsledky
+  MilanZ 
+  pri platbe zovodu na miste lze vlozit do reg emailu text s QR pro volitelnou platbu predem
 */
 $check = $conn->query("
     SELECT 1
     FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
     AND TABLE_NAME = '$table_matches'
-    AND COLUMN_NAME = 'Web_zobrazovat_vysledky'
+    AND COLUMN_NAME = 'Zavod_platba_volitelna'
 ");
 
 if ($check->num_rows == 0) {
 
     $result = $conn->query("
         ALTER TABLE `$table_matches`
-        ADD COLUMN `Web_zobrazovat_vysledky` tinyint(1) DEFAULT 0
-        AFTER `Web_zobrazovat_situace`
+        ADD COLUMN `Zavod_platba_volitelna` TINYINT(1) DEFAULT 0
+        AFTER `Zavod_zobrazovat_sponzory`
     ");
 
     if (!$result) {
@@ -31,6 +31,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.4: " . $conn->error);
 }
 ?>

@@ -8,7 +8,7 @@ session_unset();
 session_destroy();
 
 // smazat cookie explicitně pro doménu
-setcookie(session_name(), '', time() - 3600, '/', '.domena.cz', true, true);
+setcookie(session_name(), '', time() - 3600, '/', '.kps-eggenberg.cz', true, true);
 
 header('Location: ' . $reg_redirect_url);
 exit;

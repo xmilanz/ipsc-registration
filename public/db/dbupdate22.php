@@ -17,6 +17,7 @@ if ($check->num_rows == 0) {
     $result = $conn->query("
         ALTER TABLE `$table_matches`
         ADD COLUMN `Zavod_obcansky_prukaz` TINYINT(1) DEFAULT 1
+        AFTER `Zavod_zbrojni_prukaz`
     ");
 
     if (!$result) {
@@ -31,6 +32,6 @@ $result = $conn->query("
 ");
 
 if (!$result) {
-    die("MySQL error: " . $conn->error);
+    die("MySQL error 2.2: " . $conn->error);
 }
 ?>

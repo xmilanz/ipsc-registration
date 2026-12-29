@@ -22,7 +22,6 @@ if ($match_data['Payment_before']) {
      Zavod_platba_volitelna = ?,
    	 Web_zobrazovat_situace = ?,
    	 Web_zobrazovat_aliasy = ?,
-   	 Web_zobrazovat_vysledky = ?,
    	 Web_zobrazovat_zavodniky = ?,
    	 Web_zobrazovat_prehledy = ?,
    	 Zavod_cas_prematch = ?,
@@ -58,7 +57,7 @@ if ($match_data['Payment_before']) {
     WHERE Zavod_id = ?
     ");
     $stmt->bind_param(
-        "sssssssssssiiiiiiiiiiiissssssssssssssssssssssiiissiiss",
+        "sssssssssssiiiiiiiiiiissssssssssssssssssssssiiissiiss",
         $_POST['Banka_ucet_cislo'],
         $_POST['Banka_ucet_kod'],
         $_POST['Banka_nazev'],
@@ -79,7 +78,6 @@ if ($match_data['Payment_before']) {
         $_POST['Zavod_platba_volitelna'],
         $_POST['Web_zobrazovat_situace'],
         $_POST['Web_zobrazovat_aliasy'],
-        $_POST['Web_zobrazovat_vysledky'],
         $_POST['Web_zobrazovat_zavodniky'],
         $_POST['Web_zobrazovat_prehledy'],
         $_POST['Zavod_cas_prematch'],
@@ -133,7 +131,6 @@ if ($match_data['Payment_before']) {
      Zavod_platba_volitelna = ?,
      Web_zobrazovat_situace = ?,
      Web_zobrazovat_aliasy = ?,
-     Web_zobrazovat_vysledky = ?,
    	 Web_zobrazovat_zavodniky = ?,
    	 Web_zobrazovat_prehledy = ?,
      Zavod_cas_prematch = ?,
@@ -169,7 +166,7 @@ if ($match_data['Payment_before']) {
     WHERE Zavod_id = ?
     ");
     $stmt->bind_param(
-        "sssssssiiiiiiiiiiiisssssssssssssssssssssssiissiiss",
+        "sssssssiiiiiiiiiiisssssssssssssssssssssssiissiiss",
         $_POST['Klub_web'],
         $_POST['Zavod'],
         $_POST['Zavod_datum'],
@@ -186,7 +183,6 @@ if ($match_data['Payment_before']) {
         $_POST['Zavod_platba_volitelna'],
         $_POST['Web_zobrazovat_situace'],
         $_POST['Web_zobrazovat_aliasy'],
-        $_POST['Web_zobrazovat_vysledky'],
         $_POST['Web_zobrazovat_zavodniky'],
         $_POST['Web_zobrazovat_prehledy'],
         $_POST['Zavod_cas_prematch'],

@@ -188,16 +188,13 @@ foreach ($nazev_squadu as $zkratkad => $nazvy_squadu) {
     // REGISTRACNI FORMULAR
     echo "<div class='col bg-light m-3 border rounded border-primary'><div id='reg_form_$zkratkad' class='collapse'>";
     echo "<form class='row my-3 needs-validation' method='post' action='./save.php' novalidate>";
-    echo "<input type='hidden' name='action' value='register_shooter'>";
+    echo "<input type='hidden' name='action' value='shooter_register'>";
     echo "<input type='hidden' name='Squad' value='" . htmlspecialchars($zkratka, ENT_QUOTES, 'UTF-8') . "'>";
     echo "<input type='hidden' name='token' value=" . $_SESSION['token'] . ">";
     echo "<input type='hidden' name='gender'>";
 
     $result = $conn->query("SELECT Max(Cislo) FROM " . $table . "");
     $line = mysqli_fetch_row($result);
-
-    $tyden = (clone $datumZavod)->format('W');
-    $varsymbol = "$tyden" . ($line[0] + 1);
 ?>
     <div class="row">
         <div class="col-md-3">
@@ -337,7 +334,7 @@ foreach ($nazev_squadu as $zkratkad => $nazvy_squadu) {
         </div>
         <div class="col-md-2">
             <label for="divize" class="form-label">Divize</label>
-            <select class="form-select" name="Divize" id="Divize<?= $zkratka ?>" onchange="toggleDivizeMain(<?= $zkratka ?>)" <?= required($match_data['Zavod_more_divisions'] == 1); ?>>
+            <select class="form-select" name="Divize" id="Divize<?= $zkratka ?>" onchange="toggleDivizeMain(<?= $zkratka ?>)" <?= required($match_data['Zavod_more_divisions'] == 0); ?>>
                 <option value="" selected>--- vyberte ---</option>
                 <?php
                 $stmt = $conn->prepare("SELECT * from $table_divisions");

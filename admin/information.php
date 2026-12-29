@@ -230,7 +230,7 @@ if ($result && $result->num_rows > 0) {
                         <div class='col-md-6'>
                             <label class='form-label pt-1'>Datum registrace</label>
                             <input disabled class='form-control'
-                                value='<?= gmdate("d.m.Y H:i", htmlspecialchars($line['DatReg'], ENT_QUOTES, 'UTF-8')) ?>'>
+                                value='<?= date("d.m.Y H:i", htmlspecialchars($line['DatReg'], ENT_QUOTES, 'UTF-8')) ?>'>
                         </div>
                         <div class='col-md-6'>
                             <label class='form-label pt-1'>IP registrace</label>
@@ -252,7 +252,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
             </div>
         </div>
-        <div class='accordion-item <?= hidden($match_data['Payment_before'] == 0); ?>'>
+        <div class='accordion-item <?= hidden($match_data['Payment_before'] == 0); ?> <?=  hidden(!empty($line['Vyrazeno'])); ?>'>
             <h2 class='accordion-header'>
                 <button
                     class='accordion-button collapsed <?= (!empty($line['Zaplaceno']) ? 'bg-success text-white' : '') ?>'

@@ -10,43 +10,43 @@ switch ($dbcreateParam) {
         $query = "CREATE TABLE $table_matches (
     Zavod_id varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT 'Nazev zavodu',
-    Zavod_datum varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_datum varchar(10),
     Zavod_cas_registrace_zacatek time DEFAULT '12:00',
     Zavod_cas_registrace_konec time DEFAULT '17:00',
-    Zavod_zacatek_registrace int(3) DEFAULT '14',
-    Zavod_konec_registrace int(3) DEFAULT '2',
-    Zavod_registrace_pozastaveno tinyint(1) DEFAULT '0',
-    Zavod_more_divisions tinyint(1) DEFAULT '0',
-    Zavod_zbrojni_prukaz tinyint(1) DEFAULT '0',
-    Zavod_cislo_zbrane tinyint(1) DEFAULT '0',
-    Zavod_zobrazovat_sponzory tinyint(1) DEFAULT '0',
-    Web_zobrazovat_situace tinyint(1) DEFAULT '0',
-    Web_zobrazovat_aliasy tinyint(1) DEFAULT '0',
-    Zavod_cas_prematch varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT '13:00 - 17:00',
-    Zavod_cas_prezence varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT '8:00 - 9:00',
-    Zavod_cas_main varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT '9:00 - 15:00',
-    Zavod_cas_main_dopoledne varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
-    Zavod_cas_main_odpoledne varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+    Zavod_zacatek_registrace INT(3) DEFAULT '14',
+    Zavod_konec_registrace INT(3) DEFAULT '2',
+    Zavod_registrace_pozastaveno TINYINT(1) DEFAULT '0',
+    Zavod_more_divisions TINYINT(1) DEFAULT '0',
+    Zavod_zbrojni_prukaz TINYINT(1) DEFAULT '0',
+    Zavod_cislo_zbrane TINYINT(1) DEFAULT '0',
+    Zavod_zobrazovat_sponzory TINYINT(1) DEFAULT '0',
+    Web_zobrazovat_situace TINYINT(1) DEFAULT '1',
+    Web_zobrazovat_aliasy TINYINT(1) DEFAULT '0',
+    Zavod_cas_prematch varchar(20) DEFAULT '13:00 - 17:00',
+    Zavod_cas_prezence varchar(20) DEFAULT '8:00 - 9:00',
+    Zavod_cas_main varchar(20) DEFAULT '9:00 - 15:00',
+    Zavod_cas_main_dopoledne varchar(20) DEFAULT NULL,
+    Zavod_cas_main_odpoledne varchar(20) DEFAULT NULL,
     Zavod_misto varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_misto_mapa varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_poradatel varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci,
     Zavod_poradatel_adresa varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_match_director varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci,
-    Zavod_email_poradatel varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_email_poradatel varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_telefon_poradatel varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_range_master varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Zavod_email_range_master varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_email_range_master varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_telefon_range_master varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_stats varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Zavod_email_stats varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_email_stats varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_telefon_stats varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_hospodar varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Zavod_email_hospodar varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_email_hospodar varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_telefon_hospodar varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Zavod_email_from varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Zavod_email_from varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_stages int(2) DEFAULT '5',
     Zavod_min_pocet_ran int(3) DEFAULT '100',
-    Zavod_pocet_dni_na_platbu int(2) DEFAULT '10',
+    Zavod_pocet_dni_na_platbu int(3) DEFAULT '10',
     Zavod_vysledky varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Zavod_propozice varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Squad_prem_max int(3) DEFAULT '10',
@@ -57,7 +57,7 @@ switch ($dbcreateParam) {
     Banka_nazev varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Banka_adresa varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
     Klub_web varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Payment_before tinyint(1) DEFAULT '0',
+    Payment_before TINYINT(1) DEFAULT '1',
     PRIMARY KEY (Zavod_id)
     )";
         runQuery($query, "Tabulka [$dbcreateTable] byla vytvořena");
@@ -66,36 +66,36 @@ switch ($dbcreateParam) {
     case 'main':
         $query = 'CREATE TABLE ' . $dbcreateTable . " (
     Cislo int(4)AUTO_INCREMENT PRIMARY KEY,
-    Alias varchar(16),
-    Prijmeni varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    Jmeno varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci,
+    Alias varchar(16) NOT NULL,
+    Prijmeni varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    Jmeno varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     ZP varchar(255),
     ObcanskyPrukaz varchar(15),
     CisloZbrane varchar(255),
     Region varchar(3),
-    Kategorie varchar(20),
-    Divize varchar(4),
+    Kategorie varchar(20) NOT NULL,
+    Divize varchar(4) NOT NULL,
     Faktor varchar(3),
-    Squad varchar(3),
+    Squad varchar(3) NOT NULL,
     SquadReg varchar(3),
     Staff varchar(3),
     Mail varchar(40),
     Poznamka varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci,
-    DatReg varchar (11),
+    DatReg varchar (11) NOT NULL,
     DatPay varchar (11),
     RegistraceIP varchar (50),
-    Urgence varchar(255),
+    Urgence varchar(16),
     Zaplaceno varchar(3),
-    ZaplatiNaMiste varchar(3),
-    DatumZaplaceni varchar(255),
+    ZaplatiNaMiste TINYINT(1) DEFAULT '0',
+    DatumZaplaceni varchar(16),
     VarSym int(7) NOT NULL,
     klic int(11) NOT NULL DEFAULT '0',
-    OdeslanRegMail TINYINT(1) NULL DEFAULT NULL,
+    OdeslanRegMail TINYINT(1),
     Vyrazeno varchar(255),
     VyrazenoIP varchar(50),
     Castka float(9,2),
-    Mena varchar(3)DEFAULT 'CZK',
-    Zavod varchar(100)
+    Mena varchar(3) DEFAULT 'CZK',
+    Zavod varchar(100) NOT NULL
     )";
         runQuery($query, "Tabulka závodu [$dbcreateTable] byla vytvořena");
         break;
@@ -103,7 +103,7 @@ switch ($dbcreateParam) {
     case 'setting':
         $query = 'CREATE TABLE ' . $dbcreateTable . ' (
     parId int(4)AUTO_INCREMENT PRIMARY KEY,
-    parName varchar(20) UNIQUE not null,
+    parName varchar(20) UNIQUE NOT NULL,
     parValue varchar(10),
     parNote varchar(100) DEFAULT NULL
     )';
@@ -127,7 +127,7 @@ switch ($dbcreateParam) {
     role varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci,
     organizer varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci,
     last_password_change datetime NULL,
-    force_password_change tinyint(1) NULL
+    force_password_change TINYINT(1) DEFAULT 1
     )';
         runQuery($query, "Tabulka [$dbcreateTable] byla vytvořena");
         // vytvorime demo admin ucet s OTP
@@ -223,8 +223,8 @@ switch ($dbcreateParam) {
     case 'divisions':
         $query = 'CREATE TABLE ' . $dbcreateTable . ' (
         Id int(4)AUTO_INCREMENT PRIMARY KEY,
-        Name varchar(4) UNIQUE not null,
-        Value varchar(50) UNIQUE not null
+        Name varchar(4) UNIQUE NOT NULL,
+        Value varchar(50) UNIQUE NOT NULL
         )';
         runQuery($query, "Tabulka [$dbcreateTable] byla vytvořena");
         $query = "insert into $dbcreateTable (Name,Value) values
@@ -249,8 +249,8 @@ switch ($dbcreateParam) {
     case 'categories':
         $query = 'CREATE TABLE ' . $dbcreateTable . ' (
         Id int(4)AUTO_INCREMENT PRIMARY KEY,
-        Name varchar(16) UNIQUE not null,
-        Value varchar(50) UNIQUE not null
+        Name varchar(16) UNIQUE NOT NULL,
+        Value varchar(50) UNIQUE NOT NULL
         )';
         runQuery($query, "Tabulka [$dbcreateTable] byla vytvořena");
         $query = "insert into $dbcreateTable (Name,Value) values
@@ -258,7 +258,7 @@ switch ($dbcreateParam) {
         ('SENIOR', 'Senior (50 - 59 v den závodu)'),
         ('SSENIOR', 'Super Senior (60 - 69 v den závodu)'),
         ('GSENIOR', 'Grand Senior (starší 70 v den závodu)'),
-        ('LADY', 'Lady (do 49 v den závodu'),
+        ('LADY', 'Lady (do 49 v den závodu)'),
         ('LSENIOR', 'Super Lady (starší 50 v den závodu)'),
         ('JUNIOR', 'Junior (do 21 let celý rok)'),
         ('SJUNIOR', 'Super Junior (15 - 18 celý rok)'),
@@ -273,8 +273,8 @@ switch ($dbcreateParam) {
     case 'squads':
         $query = 'CREATE TABLE ' . $dbcreateTable . ' (
         Id int(4)AUTO_INCREMENT PRIMARY KEY,
-        Number varchar(3) UNIQUE not null,
-        Name varchar(50) UNIQUE not null
+        Number varchar(3) UNIQUE NOT NULL,
+        Name varchar(50) UNIQUE NOT NULL
         )';
         runQuery($query, "Tabulka [$dbcreateTable] byla vytvořena");
         $query = "insert into $dbcreateTable (Number,Name) values

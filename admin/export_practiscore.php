@@ -55,6 +55,14 @@ while ($z = mysqli_fetch_array($result)) {
 //		case "LSenior": $z['Kategorie'] = "Super Lady"; break;
 //		case "SJunior": $z['Kategorie'] = "Super Junior"; break;
 //	}
+
+	switch ($z['Kategorie']) {
+		case "REGULAR": $z['Kategorie'] = "Regular"; break;
+		case "SENIOR": $z['Kategorie'] = "Senior"; break;
+		case "JUNIOR": $z['Kategorie'] = "Junior"; break;
+		case "LADY": $z['Kategorie'] = "Lady"; break;
+	}
+
 	switch (true) {
 		case ($z['Zaplaceno'] == 'on' && $z['Staff'] == 'RO'): $z['Zaplaceno'] = "RO"; break;
 		case ($z['Zaplaceno'] == 'on' && $z['Staff'] == 'POM'): $z['Zaplaceno'] = "Staff"; break;

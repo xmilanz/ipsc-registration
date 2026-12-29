@@ -34,7 +34,7 @@
         $stmt->bind_param("si", $hash, $id);
     } else {
         if ($table === $table_admins && $field === 'force_password_change') {
-            $value = ($value == '1') ? 1 : 0;
+            $value = ($value == 1) ? 1 : 0;
         }
 
         $stmt = $conn->prepare("UPDATE `$table` SET `$field` = ? WHERE id = ?");

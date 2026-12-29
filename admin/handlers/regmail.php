@@ -45,7 +45,6 @@ $feeValues = $FeeStmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $FeeStmt->close();
 
 // nice názvy pro mail
-// nice názvy pro mail
 $faktorLabels = [
     "MIN" => "Minor",
     "MAJ"  => "Major"
@@ -61,7 +60,8 @@ $STRELEC .= "Divize: $nazev_divize $faktorLabel" . "\r\n";
 $STRELEC .= "Kategorie: $nazev_kategorie" . "\r\n";
 $STRELEC .= "Squad: $squad" . "\r\n\r\n";
 $STRELEC .= "<i>Rozhodčí: $Rozhodci" . "\r\n";
-$STRELEC .= "Pomocník: $Pomocnik</i>" . "\r\n";
+$STRELEC .= "Pomocník: $Pomocnik</i>" . "\r\n\r\n";
+$STRELEC .= "Poznámka: " . htmlspecialchars($line['Poznamka'], ENT_QUOTES, 'UTF-8') . "</i>" . "\r\n";
 
 $qrParams = [
     'accountNumber' => $match_data['Banka_ucet_cislo'],

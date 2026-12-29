@@ -389,3 +389,105 @@ správce registračního systému vytvořil uživatelský účet pro přístup d
 S pozdravem
 <strong>" . $match_data['Zavod_poradatel'] . "</strong>
 ";
+
+$email_registrace_cekatel_presun_platba_na_miste="Dobrý den,
+
+pořadatel Vás přesunul z čekatelů do squadu ##SQUAD##. Posíláme Vám registrační email závodu <strong>". htmlspecialchars($match_data['Zavod'], ENT_QUOTES, 'UTF-8') . "</strong> (" . htmlspecialchars($match_data['Zavod_misto'], ENT_QUOTES, 'UTF-8') . ").
+Datum závodu: ".$match_data['Zavod_datum'].".
+
+##STRELEC##
+
+Protože jste se s pořadatelem domluvil(a) na <strong>platbě na místě</strong>, nemusíte platit startovné před závodem.
+
+Nemůžete-li se z nějakých důvodů zůčastnit závodu, neprodleně nás informujte v odpovědi na tento email nebo kliněte na odkaz <strong>\"zrušit účast\"</strong> vedle svého jména. Uvolníte tak místo dalším zájemcům.
+
+Další informace o závodu najdete na adrese <a href='$web_adresa_admin'>$web_adresa_admin</a>
+
+Nemůžete-li se z nějakých důvodů zůčastnit závodu, neprodleně nás informujte v odpovědi na tento email nebo kliněte na odkaz <strong>\"zrušit účast\"</strong> vedle svého jména. Po připsání platby na účet již není možné startovné vrátit, v souladu s pravidly závodu je však možné jej přenést na jiného závodníka.
+
+Další informace o závodu najdete na adrese <a href='$web_adresa_admin'>$web_adresa_admin</a>
+
+S pozdravem
+<strong>".$match_data['Zavod_poradatel']."</strong>
+<i><small>
+------
+Výpis z pravidel registrace
+Přesuny závodníků mezi squady na základě jejich žádosti je možné provádět <strong>nejpozději do 30 minut před oficiálním zahájením hlavního závodu</strong>.
+</i></small>
+";
+
+
+$email_registrace_cekatel_presun_bez_platby_predem="Dobrý den,
+
+pořadatel Vás přesunul z čekatelů do squadu <strong>##SQUAD##</strong>. Posíláme Vám registrační email závodu <strong>". htmlspecialchars($match_data['Zavod'], ENT_QUOTES, 'UTF-8') . "</strong> (" . htmlspecialchars($match_data['Zavod_misto'], ENT_QUOTES, 'UTF-8') . ").
+Datum závodu: ".$match_data['Zavod_datum'].".
+
+##STRELEC##
+
+V souladu s pravidly registrace se startovné ##CASTKA## ". $match_data['Banka_ucet_MENA'] . " platí před závodem na místě.
+
+
+Nemůžete-li se z nějakých důvodů zůčastnit závodu, neprodleně nás informujte v odpovědi na tento email nebo kliněte na odkaz <strong>\"zrušit účast\"</strong> vedle svého jména. Uvolníte tak místo dalším zájemcům.
+
+Další informace o závodu najdete na adrese <a href='$web_adresa_admin'>$web_adresa_admin</a>
+
+Nemůžete-li se z nějakých důvodů zůčastnit závodu, neprodleně nás informujte v odpovědi na tento email nebo kliněte na odkaz <strong>\"zrušit účast\"</strong> vedle svého jména. Po připsání platby na účet již není možné startovné vrátit, v souladu s pravidly závodu je však možné jej přenést na jiného závodníka.
+
+Další informace o závodu najdete na adrese <a href='$web_adresa_admin'>$web_adresa_admin</a>
+
+S pozdravem
+<strong>".$match_data['Zavod_poradatel']."</strong>
+<i><small>
+------
+Výpis z pravidel registrace
+Přesuny závodníků mezi squady na základě jejich žádosti je možné provádět <strong>nejpozději do 30 minut před oficiálním zahájením hlavního závodu</strong>.
+</i></small>
+";
+
+
+$email_registrace_cekatel_presun_platba="Dobrý den,
+
+pořadatel Vás přesunul z čekatelů do <strong>squadu ##SQUAD##</strong>. 
+
+Posíláme Vám registrační email závodu <strong>". htmlspecialchars($match_data['Zavod'], ENT_QUOTES, 'UTF-8') . "</strong> (" . htmlspecialchars($match_data['Zavod_misto'], ENT_QUOTES, 'UTF-8') . ") s podklady pro zaplacení startovného.
+Datum závodu: ".$match_data['Zavod_datum'].".
+
+##STRELEC##
+
+V souladu s pravidly registrace Vás žádáme o úhradu startovného:
+&nbsp;- účet: ".$match_data['Banka_ucet_cislo']."/".$match_data['Banka_ucet_kod']."
+&nbsp;- variabilní symbol: ##VAR_SYMBOL##
+&nbsp;- částka: ##CASTKA## ".$match_data['Banka_ucet_MENA']."  
+
+QR kód pro platbu v Kč:
+<a href='##QR_LINK##'><img src='##QR_LINK##' /></a>
+
+Potvrďte svojí účast v závodu zaplacením startovného. <strong>Registrace bez platby je platná do <span style=\"color:#ff0000;\">##DatPay##</span>.</strong> Po tomto termínu bude vaše registrace automaticky zrušena.
+
+Nemůžete-li se z nějakých důvodů zůčastnit závodu, neprodleně nás informujte v odpovědi na tento email nebo kliněte na odkaz <strong>\"zrušit účast\"</strong> vedle svého jména. Po připsání platby na účet již není možné startovné vrátit, v souladu s pravidly závodu je však možné jej přenést na jiného závodníka.
+
+Další informace o závodu najdete na adrese <a href='$web_adresa_admin'>$web_adresa_admin</a>
+
+S pozdravem
+<strong>".$match_data['Zavod_poradatel']."</strong>
+<i><small>
+------
+Výpis z pravidel registrace
+Po připsání platby na účet již nelze startovné vrátit, v souladu s pravidly závodu je však možné jej přenést na jiného závodníka, <strong>nejpozději však v den prematche.</strong>
+Přesuny závodníků mezi squady na základě jejich žádosti je možné provádět <strong>nejpozději do 30 minut před oficiálním zahájením hlavního závodu</strong>.
+</i></small>
+";
+
+$email_automaticky_presun_cekatele="
+po vyřazení závodníka ze závodu došlo k automatickému přesunu čekatele (pořadí podle času registrace) do uvolněného squadu.
+
+<strong>Závodník vyřazený ze squadu ##SQUAD##:</strong>
+##VYRAZENY_UZIVATEL##
+
+<strong>Čekatel přesunutý do squadu ##SQUAD##:</strong>
+##PRESUNUTY_CEKATEL##
+
+Toto je automatický email zaslaný z administrace závodu <strong>".$match_data['Zavod_poradatel']."</strong>
+";
+
+?>

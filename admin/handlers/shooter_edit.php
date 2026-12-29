@@ -200,7 +200,7 @@ if (
         Staff = ?,
         CastkaZaplatit = ?,
         Zaplaceno = 0,
-        ZaplatiNaMiste = NULLIF(?,''), 
+        ZaplatiNaMiste = ?, 
         Poznamka = ?
     WHERE Cislo = ?
     ");
@@ -248,7 +248,7 @@ if (
         Staff = ?,
         CastkaZaplatit = 0,
         Zaplaceno = 1,
-        ZaplatiNaMiste = NULLIF(?,''), 
+        ZaplatiNaMiste = ?, 
         Poznamka = ?
     WHERE Cislo = ?
     ");
@@ -290,7 +290,7 @@ if (
         Squad = ?,
         Staff = ?,
         Zaplaceno = NULLIF(?,''), 
-        ZaplatiNaMiste = NULLIF(?,''), 
+        ZaplatiNaMiste =?, 
         Poznamka = ?
     WHERE Cislo = ?
     ");
@@ -316,7 +316,6 @@ if (
     );
 }
 $stmt->execute();
-session_start();
 if ($stmt->errno !== 0) {
     include './components/modal-warning.php';
     WarningModal(
@@ -334,6 +333,7 @@ if ($stmt->errno !== 0) {
         'duration' => 2000
     ];
 } else {
+    logAction("shooter edit");
     $_SESSION['toast'] = [
         'type' => 'success',
         'message' => 'Změny nastavení závodníka byly úspěšně uloženy.',
@@ -395,7 +395,7 @@ if (
     $STRELEC .= "Střelec: #" . $line['Cislo'] . " " . htmlspecialchars($line['Jmeno'], ENT_QUOTES, 'UTF-8') . " " . htmlspecialchars($line['Prijmeni'], ENT_QUOTES, 'UTF-8') . " [$link_cancel] [$link_ical]\r\n";
     $STRELEC .= "Divize: $nazev_divize $faktorLabel" . "\r\n";
     $STRELEC .= "Kategorie: $nazev_kategorie" . "\r\n";
-    $STRELEC .= "Squad: $squad" . "\r\n\r\n";
+    $STRELEC .= "Squad: $oldSquad" . "\r\n\r\n";
     $STRELEC .= "<i>Rozhodčí: $Rozhodci" . "\r\n";
     $STRELEC .= "Pomocník: $Pomocnik</i>" . "\r\n";
 
@@ -417,7 +417,7 @@ if (
     $message = str_replace("##STRELEC##", $STRELEC, $message);
     $message = str_replace("##VAR_SYMBOL##", $varsymbol, $message);
     $message = str_replace("##CASTKA##", $castka, $message);
-    $message = str_replace("##Squad##", $squad, $message);
+    $message = str_replace("##SQUAD##", $squad, $message);
     $message = str_replace("##QR_LINK##", $qr_link, $message);
     $message = str_replace("##DatPay##", $paymentDeadline, $message);
 
@@ -433,13 +433,12 @@ if (
             "Zpět do administrace"
         );
     } else {
-        logAction("shooter edit");
+        logAction("candidate shooter moved");
         $_SESSION['toast'] = [
             'type' => 'success',
             'message' => 'Čekatel byl přesunut do běžného squadu.',
             'duration' => 2000
         ];
     }
-    // konec přesun čekatele do běžného squadu
     exit();
 }

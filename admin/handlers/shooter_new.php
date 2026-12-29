@@ -7,7 +7,7 @@ $op = trim($_POST['ObcanskyPrukaz'] ?? '');
 $zo = isset($_POST['ZbrojniOpravneni']) ? 1 : 0;
 $cz = normalizePrukaz(trim($_POST['CZ']) ?? '');
 $email = trim($_POST['Mail']);
-$namiste = isset($_POST['ZaplatiNaMiste']) ? 1 : 0;
+$naMiste = isset($_POST['ZaplatiNaMiste']) ? 1 : 0;
 $varsymbol = rand(1000, 9999);
 $klic = rand(1000, 9999);
 $datreg = time();
@@ -45,8 +45,7 @@ if ($prijmeni == $line['Prijmeni'] and $jmeno == $line['Jmeno'] and $alias == $l
         "Závodník $jmeno $prijmeni ($alias) už je zaregistrovaný",
         "Pokud závodníka registrujete do další divize, použijte volbu 'Další&nbsp;divize'. Pro odlišení závodníka lze použít za příjmení nějaký další znak (číslo) nebo zvolit <b>ml./st.</b></small>",
         "Kombinaci <strong>Jméno Příjmení (ALIAS)</strong> je třeba používat v průběhu celé série závodu.",
-        "Zpět do administrace",
-        "$poradatel"
+        "Zpět do administrace"
     );
 }
 
@@ -61,23 +60,23 @@ elseif ($alias == $line['Alias']) {
         "Pokud je alias skutečně zaregistrovaný na na IPSC-TECH.ORG, kontaktujte závodníka.",
         "Kombinaci <strong>Jméno Příjmení (ALIAS)</strong> je třeba používat v průběhu celé série závodu.",
         "Zpět do administrace",
-        "$poradatel"
     );
 } else {
 
     // konecne registrujeme zavodnika
     $stmt = $conn->prepare("
 		INSERT INTO $table 
-        (Alias,Prijmeni,Jmeno,ObcanskyPrukaz,ZbrojniOpravneni,VarSym,Region,Mail,Kategorie,Divize,Faktor,DatReg,RegistraceIP,Squad,Staff,ZaplatiNaMiste,klic,CastkaZaplatit,Poznamka,Zavod)
-        VALUES (?, ?, ?, NULLIF(?,''), NULLIF(?,''), ?, ?, ?, ?, ?, ?, ?, ?, ?, NULLIF(?,''),NULLIF(?,''),?,?,?,?)
+        (Alias,Prijmeni,Jmeno,ObcanskyPrukaz,ZbrojniOpravneni,CisloZbrane,VarSym,Region,Mail,Kategorie,Divize,Faktor,DatReg,RegistraceIP,Squad,Staff,ZaplatiNaMiste,klic,CastkaZaplatit,Poznamka,Zavod)
+        VALUES (?, ?, ?, ? ,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
     $stmt->bind_param(
-        "sssssisssssssisiiiss",
+        "ssssssisssssssisiiiss",
         $alias,
         $prijmeni,
         $jmeno,
         $op,
         $zo,
+        $cz,
         $varsymbol,
         $_POST['Region'],
         $email,
@@ -88,7 +87,7 @@ elseif ($alias == $line['Alias']) {
         $ip,
         $_POST['Squad'],
         $_POST['Staff'],
-        $namiste,
+        $naMiste,
         $klic,
         $feeValues[0]['Value'],
         $_POST['Poznamka'],
